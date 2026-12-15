@@ -2730,6 +2730,8 @@ if(r&&r.v&&r.v!=="apt"&&Date.now()-r.t<216e5){window.__aesRestore=r.v;document.d
         <div class="section-title">2) بيانات الرمب</div>
         <div class="form-group"><label>منسوب بداية الرمب (م)</label><input type="text" id="rp-start" placeholder="مثال: 8.000"></div>
         <div class="form-group"><label>منسوب نهاية الرمب (م)</label><input type="text" id="rp-end" placeholder="مثال: 9.500"></div>
+        <p class="note" style="display:block;">الإحداثيات اختيارية. لو كتبتها ممكن تسيب الطول فاضي ويتحسب منها.</p>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:12px"><div style="border:2px solid #f97316;background:rgba(249,115,22,.16);border-radius:10px;padding:10px;min-width:0"><div style="font-weight:700;font-size:.8rem;text-align:center;background:#f97316;color:#111;border-radius:6px;padding:5px 2px">إحداثيات بداية الرمب</div><div class="form-group" style="margin:0"><label style="display:block;margin:8px 0 4px">E</label><input type="text" id="rp-e1" inputmode="decimal" placeholder="اختياري" style="width:100%;box-sizing:border-box;min-width:0"><label style="display:block;margin:8px 0 4px">N</label><input type="text" id="rp-n1" inputmode="decimal" placeholder="اختياري" style="width:100%;box-sizing:border-box;min-width:0"></div></div><div style="border:2px solid #f97316;background:rgba(249,115,22,.16);border-radius:10px;padding:10px;min-width:0"><div style="font-weight:700;font-size:.8rem;text-align:center;background:#f97316;color:#111;border-radius:6px;padding:5px 2px">إحداثيات نهاية الرمب</div><div class="form-group" style="margin:0"><label style="display:block;margin:8px 0 4px">E</label><input type="text" id="rp-e2" inputmode="decimal" placeholder="اختياري" style="width:100%;box-sizing:border-box;min-width:0"><label style="display:block;margin:8px 0 4px">N</label><input type="text" id="rp-n2" inputmode="decimal" placeholder="اختياري" style="width:100%;box-sizing:border-box;min-width:0"></div></div></div>
         <div class="form-group"><label>طول الرمب الأفقي (م)</label><input type="text" id="rp-len" inputmode="decimal" placeholder="مثال: 20"></div>
         <div class="form-group"><label>القراءة كل كام متر</label><input type="text" id="rp-step" inputmode="decimal" placeholder="مثال: 2"></div>
         <div class="btn-row"><button type="button" class="btn-calc" onclick="rampCalc()">احسب القراءات</button><button type="button" class="btn-reset" onclick="rampClear()">مسح</button></div>
@@ -3398,11 +3400,11 @@ startxref
 
   <nav class="bottom-nav" id="bottom-nav" aria-label="التنقل">
     <button type="button" id="nav-back" onclick="navBack()" title="رجوع">
-      <span class="nav-ico">›</span>
+      <span class="nav-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
       <span>رجوع</span>
     </button>
     <button type="button" class="home-nav" onclick="navHome()" title="القائمة الرئيسية">
-      <span class="nav-ico">⌂</span>
+      <span class="nav-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></span>
       <span>الرئيسية</span>
     </button>
     <button type="button" class="nav-trash" id="nav-trash" onclick="openAdminTrash()" title="سلة المهملات" style="display:none;">
@@ -3410,10 +3412,22 @@ startxref
       <span>المهملات</span>
     </button>
     <button type="button" id="nav-fwd" onclick="navForward()" title="تقدم">
-      <span class="nav-ico">‹</span>
+      <span class="nav-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>
       <span>تقدم</span>
     </button>
+    <span id="app-ver">آخر نسخة محدّثة <bdi dir="ltr"><i id="ver-dot" aria-hidden="true"></i>version 1.5.3</bdi></span>
+    <style>nav#bottom-nav{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important}#app-ver{position:absolute;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 3px);font-size:10px;line-height:1.4;color:var(--gold);pointer-events:none;white-space:nowrap;direction:rtl}</style>
   </nav>
+<style id="nav-pro">
+nav#bottom-nav{height:auto!important;min-height:0!important;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 22px)!important;gap:8px!important;justify-content:space-around!important;align-items:stretch!important;border-radius:22px 22px 0 0;border:0!important;border-top:1px solid color-mix(in srgb,var(--accent) 45%,transparent)!important;background:color-mix(in srgb,var(--card) 60%,transparent)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;box-shadow:0 -8px 24px rgba(0,0,0,.25)!important}
+nav#bottom-nav button{flex:1 1 0!important;max-width:120px;height:auto!important;min-height:0!important;margin:0!important;padding:4px 2px!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;animation:none!important;overflow:visible!important;color:var(--muted)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px!important;font-weight:700}
+nav#bottom-nav button:not(.nav-trash){display:flex!important}
+nav#bottom-nav button::before,nav#bottom-nav button::after{display:none!important}
+nav#bottom-nav .nav-ico{display:flex;align-items:center;justify-content:center;width:52px;height:32px;border-radius:16px;margin:0!important;line-height:1;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+nav#bottom-nav button:active .nav-ico{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+nav#bottom-nav .home-nav{color:var(--text)!important}
+nav#bottom-nav .home-nav .nav-ico{background:linear-gradient(145deg,#38bdf8,#0369a1);color:#fff;box-shadow:0 4px 12px rgba(2,132,199,.5)}
+</style>
 
 <script>(function(){var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h8"/></svg>';function sketchSvg(box){var all=box.querySelectorAll("svg"),best=null,area=0;return all.forEach(function(el){if(!(el.closest&&el.closest(".sk-pdf-btn"))&&!(el.closest&&el.closest("button"))){var vb=el.viewBox&&el.viewBox.baseVal,w=0,h=0;if(vb&&vb.width)w=vb.width,h=vb.height;else{try{var b=el.getBBox();w=b.width,h=b.height}catch(e){}w||(w=parseFloat(el.getAttribute("width"))||0,h=parseFloat(el.getAttribute("height"))||0)}if(!(!w||!h)){var a=w*h;a>area&&(area=a,best=el)}}}),best}function svgToImage(svg){return new Promise(function(res,rej){var vb=svg.viewBox&&svg.viewBox.baseVal,w=vb&&vb.width?vb.width:parseFloat(svg.getAttribute("width"))||560,h=vb&&vb.height?vb.height:parseFloat(svg.getAttribute("height"))||280,c=svg.cloneNode(!0);c.setAttribute("xmlns","http://www.w3.org/2000/svg"),c.setAttribute("xmlns:xlink","http://www.w3.org/1999/xlink"),c.setAttribute("width",w),c.setAttribute("height",h),c.getAttribute("viewBox")||c.setAttribute("viewBox","0 0 "+w+" "+h),c.setAttribute("style","background:#050a12"),c.removeAttribute("id");var bg=document.createElementNS("http://www.w3.org/2000/svg","rect");bg.setAttribute("x","0"),bg.setAttribute("y","0"),bg.setAttribute("width",String(w)),bg.setAttribute("height",String(h)),bg.setAttribute("fill","#050a12"),c.insertBefore(bg,c.firstChild);var xml=new XMLSerializer().serializeToString(c);xml.indexOf("xmlns")===-1&&(xml=xml.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"'));var blob=new Blob([xml],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),img=new Image;img.onload=function(){URL.revokeObjectURL(url),res({img,w,h})},img.onerror=function(){URL.revokeObjectURL(url);var img2=new Image;img2.onload=function(){res({img:img2,w,h})},img2.onerror=function(){rej(new Error("\u062A\u0639\u0630\u0631 \u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0643\u0631\u0648\u0643\u064A \u0644\u0635\u0648\u0631\u0629"))},img2.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml)},img.src=url})}function b64ToBytes(b){for(var bin=atob(b),u=new Uint8Array(bin.length),i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u}function buildPdf(jpg,pw,ph,iw,ih){var enc=new TextEncoder,parts=[],offs=[],len=0;function add(x2){var u=typeof x2=="string"?enc.encode(x2):x2;parts.push(u),len+=u.length}function obj(n,body){offs[n]=len,add(n+` 0 obj
 `),add(body),add(`
@@ -4380,11 +4394,11 @@ function num(id){var t=g(id).value.trim().replace(/[٠-٩]/g,function(d){return"
 function f(v){return v.toFixed(3)}
 function hi(){var a=num("rp-bm"),b=num("rp-bs");g("rp-hi").textContent=isFinite(a+b)?"منسوب سطح الميزان = "+f(a)+" + "+f(b)+" = "+f(a+b)+" م":"منسوب سطح الميزان = منسوب الروبير + القراءة عليه";return a+b}
 function draw(P,H){
-var x=[46],base=P[P.length-1].d,k=Math.max(230/base,0);
-for(var i=1;i<P.length;i++)x.push(x[i-1]+Math.max(48,(P[i].d-P[i-1].d)*k));
-var W=x[x.length-1]+40,lv=P.map(function(p){return p.z}),mx=Math.max.apply(null,lv.concat(H)),mn=Math.min.apply(null,lv),span=mx-mn||1;
+var XY=P[0].E!=null,gap=XY?92:48,extra=XY?34:0,x=[XY?56:46],base=P[P.length-1].d,k=Math.max(230/base,0);
+for(var i=1;i<P.length;i++)x.push(x[i-1]+Math.max(gap,(P[i].d-P[i-1].d)*k));
+var W=x[x.length-1]+(XY?56:40),lv=P.map(function(p){return p.z}),mx=Math.max.apply(null,lv.concat(H)),mn=Math.min.apply(null,lv),span=mx-mn||1;
 function y(z){return 42+(mx-z)/span*170}
-var bot=y(mn)+34,o='<svg xmlns="http://www.w3.org/2000/svg" direction="ltr" width="'+W+'" height="'+(bot+52)+'" viewBox="0 0 '+W+' '+(bot+52)+'" style="display:block;margin:auto;font:11px sans-serif">';
+var bot=y(mn)+34,o='<svg xmlns="http://www.w3.org/2000/svg" direction="ltr" width="'+W+'" height="'+(bot+52+extra)+'" viewBox="0 0 '+W+' '+(bot+52+extra)+'" style="display:block;margin:auto;font:11px sans-serif">';
 function t(X,Y,s,c,extra){o+='<text x="'+X+'" y="'+Y+'" text-anchor="middle" style="fill:'+c+'" '+(extra||"")+'>'+s+'</text>'}
 var line=P.map(function(p,i){return x[i]+","+y(p.z)}).join(" ");
 o+='<polygon points="'+x[0]+','+bot+' '+line+' '+x[x.length-1]+','+bot+'" style="fill:var(--gold);opacity:.18"/><polyline points="'+line+'" style="fill:none;stroke:var(--gold);stroke-width:3"/>';
@@ -4393,7 +4407,7 @@ t(Math.min(W/2,170),y(H)-24,"سطح الميزان "+f(H),"var(--accent)",'direc
 P.forEach(function(p,i){var X=x[i],bad=p.r<0;
 o+='<line x1="'+X+'" x2="'+X+'" y1="'+y(H)+'" y2="'+y(p.z)+'" style="stroke:'+(bad?"#f87171":"var(--text)")+';stroke-width:1.5"/><circle cx="'+X+'" cy="'+y(p.z)+'" r="3.5" style="fill:var(--gold)"/>';
 t(X,y(H)-7,f(p.r),bad?"#f87171":"var(--text)",'font-weight="bold"');
-t(X,bot+17,f(p.z),"var(--gold)");t(X,bot+34,+p.d.toFixed(2)+" م","var(--muted)",'direction="rtl"')});
+t(X,bot+17,f(p.z),"var(--gold)");t(X,bot+34,+p.d.toFixed(2)+" م","var(--muted)",'direction="rtl"');if(XY){t(X,bot+51,"E "+f(p.E),"var(--text)");t(X,bot+68,"N "+f(p.N),"var(--text)")}});
 return o+"</svg>"}
 var LAST=null;
 function info(R){return[["منسوب الروبير",f(R.bm)],["القراءة على الروبير",f(R.bs)],["منسوب سطح الميزان",f(R.H)],["منسوب بداية الرمب",f(R.a)],["منسوب نهاية الرمب",f(R.b)],["طول الرمب (م)",R.L],["القراءة كل (م)",R.st],["الميل %",(R.sl*100).toFixed(2)]]}
@@ -4407,9 +4421,9 @@ cen.push(head([[0x02014b50,4],[20,2]].concat(com,[[0,2],[0,2],[0,2],[0,4],[off,4
 var size=cen.reduce(function(a,b){return a+b.length},0);
 return out.concat(cen,[head([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[off,4],[0,2]])])}
 window.rampExcel=function(){if(!LAST)return;
-var rows=info(LAST).map(function(r){return[r[0],Number(r[1])]});rows.push([],["المسافة (م)","منسوب الرمب","القراءة على القامة"]);var hr=rows.length;
-LAST.P.forEach(function(p){rows.push([+p.d.toFixed(3),+p.z.toFixed(3),p.r])});
-var data=rows.map(function(r,i){return'<row r="'+(i+1)+'">'+r.map(function(v,k){var ref="ABC".charAt(k)+(i+1);
+var rows=info(LAST).map(function(r){return[r[0],Number(r[1])]});var XY=LAST.P[0].E!=null;rows.push([],["المسافة (م)","منسوب الرمب","القراءة على القامة"].concat(XY?["شرقيات E","شماليات N"]:[]));var hr=rows.length;
+LAST.P.forEach(function(p){rows.push([+p.d.toFixed(3),+p.z.toFixed(3),p.r].concat(XY?[+p.E.toFixed(3),+p.N.toFixed(3)]:[]))});
+var data=rows.map(function(r,i){return'<row r="'+(i+1)+'">'+r.map(function(v,k){var ref="ABCDE".charAt(k)+(i+1);
 return typeof v=="number"?'<c r="'+ref+'" s="1"><v>'+v+'</v></c>':'<c r="'+ref+'" t="inlineStr" s="'+(i+1===hr?2:0)+'"><is><t>'+v+'</t></is></c>'}).join("")+'</row>'}).join("");
 var x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M="http://schemas.openxmlformats.org/spreadsheetml/2006/main",R="http://schemas.openxmlformats.org/officeDocument/2006/relationships",PK="http://schemas.openxmlformats.org/package/2006/",CT="application/vnd.openxmlformats-officedocument.spreadsheetml.";
 var files=[["[Content_Types].xml",x+'<Types xmlns="'+PK+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+CT+'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/></Types>'],
@@ -4417,7 +4431,7 @@ var files=[["[Content_Types].xml",x+'<Types xmlns="'+PK+'content-types"><Default
 ["xl/workbook.xml",x+'<workbook xmlns="'+M+'" xmlns:r="'+R+'"><bookViews><workbookView/></bookViews><sheets><sheet name="Ramp" sheetId="1" r:id="rId1"/></sheets></workbook>'],
 ["xl/_rels/workbook.xml.rels",x+'<Relationships xmlns="'+PK+'relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/styles" Target="styles.xml"/></Relationships>'],
 ["xl/styles.xml",x+'<styleSheet xmlns="'+M+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.000"/></numFmts><fonts count="2"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf xfId="0" numFmtId="164" applyNumberFormat="1"/><xf xfId="0" fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-["xl/worksheets/sheet1.xml",x+'<worksheet xmlns="'+M+'"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="3" width="20" customWidth="1"/></cols><sheetData>'+data+'</sheetData></worksheet>']];
+["xl/worksheets/sheet1.xml",x+'<worksheet xmlns="'+M+'"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="24" customWidth="1"/><col min="2" max="5" width="20" customWidth="1"/></cols><sheetData>'+data+'</sheetData></worksheet>']];
 var type=CT.replace(/\.$/,"")+".sheet";
 saveBlobLink(new Blob(zipStore(files),{type:type}),"Ramp_"+day()+".xlsx")};
 function showPdf(src,blob,name){
@@ -4442,18 +4456,52 @@ showPdf(c.toDataURL("image/jpeg",.92),new Blob([u],{type:"application/pdf"}),"Ra
 img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
 window.rampCalc=function(){
 var H=hi(),a=num("rp-start"),b=num("rp-end"),L=num("rp-len"),st=num("rp-step"),err=g("rp-err"),out=g("rp-out"),m="";
-if(!isFinite(H+a+b+L+st))m="املأ كل الخانات بأرقام صحيحة";else if(L<=0||st<=0)m="الطول والمسافة لازم يكونوا أكبر من صفر";else if(L/st>500)m="عدد النقاط كبير جدًا، كبّر المسافة بين القراءات";
+var ids=["rp-e1","rp-n1","rp-e2","rp-n2"],XY=ids.some(function(i){return g(i).value.trim()}),C=ids.map(num),dist=0,note="";
+if(XY&&C.every(isFinite)){dist=Math.hypot(C[2]-C[0],C[3]-C[1]);if(!g("rp-len").value.trim())L=Math.round(dist*1000)/1000;else if(Math.abs(L-dist)>0.05)note="⚠️ الطول المكتوب ("+L+" م) مختلف عن المسافة بين الإحداثيات ("+f(dist)+" م) — راجعهم. "}
+if(XY&&!C.every(isFinite))m="اكتب الإحداثيات الأربعة صح، أو سيبهم كلهم فاضيين";else if(!isFinite(H+a+b+L+st))m="املأ كل الخانات بأرقام صحيحة";else if(L<=0||st<=0)m="الطول والمسافة لازم يكونوا أكبر من صفر";else if(L/st>500)m="عدد النقاط كبير جدًا، كبّر المسافة بين القراءات";
 err.textContent=m;err.style.display=m?"block":"none";out.innerHTML="";LAST=null;if(m)return;
 var sl=(b-a)/L,D=[];for(var i=0;i*st<L-1e-6;i++)D.push(i*st);D.push(L);
-var P=D.map(function(d){var z=a+sl*d;return{d:d,z:z,r:Math.round((H-z)*1000)/1000+0}});
+var P=D.map(function(d){var z=a+sl*d;var p={d:d,z:z,r:Math.round((H-z)*1000)/1000+0};if(XY){p.E=C[0]+(C[2]-C[0])*d/L;p.N=C[1]+(C[3]-C[1])*d/L}return p});
 LAST={P:P,H:H,sl:sl,a:a,b:b,L:L,st:st,bm:num("rp-bm"),bs:num("rp-bs")};
-var warn="";
+var warn=note;
 if(P.some(function(p){return p.r<0}))warn+="⚠️ في نقاط أعلى من سطح الميزان (قراءة سالبة) — انقل الميزان لمكان أعلى. ";
 if(P.some(function(p){return p.r>5}))warn+="⚠️ في قراءات أكبر من 5 م، أطول من القامة المعتادة.";
 out.innerHTML='<div class="section"><div class="section-title">النتائج</div><p>منسوب سطح الميزان: <b>'+f(H)+' م</b><br>فرق المنسوب (النهاية − البداية): <b>'+f(b-a)+' م</b><br>الميل: <b>'+(sl*100).toFixed(2)+'%</b>'+(sl?' (1 : '+(1/Math.abs(sl)).toFixed(2)+') '+(sl>0?"طالع":"نازل"):" (مستوي)")+'</p>'+(warn?'<p style="color:#f87171">'+warn+'</p>':"")+
-'<table><tr><th>المسافة (م)</th><th>منسوب الرمب</th><th>القراءة على القامة</th></tr>'+P.map(function(p){return"<tr><td>"+ +p.d.toFixed(2)+"</td><td>"+f(p.z)+'</td><td class="r">'+f(p.r)+"</td></tr>"}).join("")+'</table><div class="btn-row"><button type="button" class="btn-excel" style="display:flex" onclick="rampExcel()">تحميل Excel</button></div></div><div class="diagram-box"><div class="diagram-title">كروكي الرمب (اسحب يمين وشمال)</div><div style="overflow-x:auto" dir="ltr">'+draw(P,H)+'</div><div class="btn-row"><button type="button" class="btn-calc" onclick="rampPdf()">تحميل PDF</button></div></div>'};
-window.rampClear=function(){["rp-bm","rp-bs","rp-start","rp-end","rp-len","rp-step"].forEach(function(i){g(i).value=""});LAST=null;g("rp-out").innerHTML="";g("rp-err").style.display="none";hi()};
+'<div style="overflow-x:auto"><table><tr><th>المسافة (م)</th>'+(XY?"<th>E</th><th>N</th>":"")+'<th>منسوب الرمب</th><th>القراءة على القامة</th></tr>'+P.map(function(p){return"<tr><td>"+ +p.d.toFixed(2)+"</td>"+(XY?"<td>"+f(p.E)+"</td><td>"+f(p.N)+"</td>":"")+"<td>"+f(p.z)+'</td><td class="r">'+f(p.r)+"</td></tr>"}).join("")+'</table></div><div class="btn-row"><button type="button" class="btn-excel" style="display:flex" onclick="rampExcel()">تحميل Excel</button></div></div><div class="diagram-box"><div class="diagram-title">كروكي الرمب (اسحب يمين وشمال)</div><div style="overflow-x:auto" dir="ltr">'+draw(P,H)+'</div><div class="btn-row"><button type="button" class="btn-calc" onclick="rampPdf()">تحميل PDF</button></div></div>'};
+window.rampClear=function(){["rp-bm","rp-bs","rp-start","rp-end","rp-len","rp-step","rp-e1","rp-n1","rp-e2","rp-n2"].forEach(function(i){g(i).value=""});LAST=null;g("rp-out").innerHTML="";g("rp-err").style.display="none";hi()};
 ["rp-bm","rp-bs"].forEach(function(i){g(i).addEventListener("input",hi)});hi();
 })();</script>
+<style>#cp-hud .cp-bar{transform-origin:right center;transition:transform .9s cubic-bezier(.55,0,.3,1),opacity .9s ease,visibility .9s}
+html.cp-tuck #cp-hud .cp-bar{transform:translateX(34px) scaleX(0)!important;opacity:0!important;visibility:hidden}</style>
+<script>window.addEventListener("load",function(){var c=document.documentElement.classList;function hide(){c.add("cp-tuck");setTimeout(show,30000)}function show(){c.remove("cp-tuck");setTimeout(hide,5000)}setTimeout(hide,10000)});</script>
+<style>html body #view-home .menu-group-title.mg-banner .bn-hand,html body #view-home .menu-group-title.mg-banner .bn-rip{animation:none!important}
+html body #scroll-hint i{animation:shGlow 1.4s ease-in-out infinite!important;animation-iteration-count:infinite!important;animation-duration:1.4s!important}
+html body #scroll-hint i+i{animation-delay:.35s!important}
+@keyframes shGlow{0%,100%{opacity:.18;filter:drop-shadow(0 0 0 rgba(251,191,36,0))}50%{opacity:1;filter:drop-shadow(0 0 12px rgba(251,191,36,1))}}</style>
+<script>(function(){var done=false;
+function press(b){var h=b.querySelector(".bn-hand"),r=b.querySelector(".bn-rip");if(!h||!h.animate)return;
+h.animate([{opacity:0,transform:"translate(26px,30px)"},{opacity:1,transform:"translate(0,0) scale(1)",offset:.35},{opacity:1,transform:"translate(0,5px) scale(.84)",offset:.5},{opacity:1,transform:"translate(0,0) scale(1)",offset:.68},{opacity:0,transform:"translate(20px,24px) scale(1)"}],{duration:1600,easing:"ease-in-out"});
+if(r)r.animate([{opacity:.85,transform:"scale(.3)"},{opacity:0,transform:"scale(2.4)"}],{duration:600,delay:780});
+b.animate([{transform:"scale(1)"},{transform:"scale(.93)",offset:.35},{transform:"scale(1.025)",offset:.7},{transform:"scale(1)"}],{duration:550,delay:760,easing:"ease-out"})}
+setInterval(function(){
+if(document.body.classList.contains("not-home")){done=false;return}
+if(done||document.getElementById("aes-splash"))return;
+var bs=[].slice.call(document.querySelectorAll("#view-home .hg-acc:not(.open)>.mg-banner"));if(!bs.length)return;
+var q=bs[0].getBoundingClientRect(),e=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!e||!bs[0].contains(e))return;
+done=true;bs.forEach(function(b,i){setTimeout(function(){press(b)},300+i*500)})},300)})();</script>
+<style id="day-soft">
+html body.light-mode{--bg:#d5dce4!important;--card:#e6eaef!important;--input-bg:#dce1e8!important;--text:#1f2a3a!important;--muted:#55637a!important;--border:#b9c3d0!important;--accent:#1f6a94!important;--accent2:#1d6473!important;--accent3:#1b5c82!important;--gold:#93581a!important;--glow:rgba(31,106,148,.12)!important;background-color:#d5dce4!important;background-image:linear-gradient(rgba(31,106,148,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(31,106,148,.06) 1px,transparent 1px)!important;background-size:32px 32px!important}
+html body.light-mode .menu-card{background-color:#e6eaef!important;box-shadow:0 4px 14px rgba(31,42,58,.12)!important}
+html body.light-mode .section,html body.light-mode .diagram-box{background:#e6eaef!important;box-shadow:0 2px 10px rgba(31,42,58,.08)!important}
+html body.light-mode .menu-group-title:not(.mg-banner){background:#e2e7ed!important}
+html body.light-mode input,html body.light-mode select,html body.light-mode textarea{background-color:#f0f2f5!important;color:#1f2a3a!important}
+html body.light-mode #view-home .menu-group-title.mg-banner{filter:saturate(.85) brightness(1.04)}
+</style>
+<style>#ver-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#22c55e;box-shadow:0 0 6px 1px rgba(34,197,94,.8)}
+html body nav#bottom-nav{padding-top:4px!important;padding-bottom:calc(env(safe-area-inset-bottom,0px)*.4 + 17px)!important;border-radius:18px 18px 0 0}
+html body nav#bottom-nav button{gap:1px!important;padding:2px!important;font-size:10px!important}
+html body nav#bottom-nav .nav-ico{width:44px;height:25px}
+html body nav#bottom-nav .nav-ico svg{width:19px;height:19px}
+html body #app-ver{bottom:calc(env(safe-area-inset-bottom,0px)*.4 + 2px)!important;font-size:9px}</style>
 </body>
 </html>
